@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wanderlust — Travel Stories & Guides</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sand: #f5ede0;
+    --cream: #faf6f0;
+    --terracotta: #c4613a;
+    --sienna: #8b3a1f;
+    --moss: #4a5c3a;
+    --dusk: #2d2418;
+    --gold: #c8913a;
+    --stone: #9c8f82;
+    --fog: #e8e0d6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--dusk);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--fog);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--dusk);
+    letter-spacing: -0.02em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--terracotta); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--stone);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 64px;
+    min-height: 92vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-text {
+    padding: 8% 7% 8% 8%;
+    display: flex; flex-direction: column; justify-content: center;
+    background: var(--sand);
+    position: relative;
+  }
+  .hero-text::after {
+    content: '';
+    position: absolute; right: -40px; top: 0; bottom: 0; width: 80px;
+    background: var(--sand);
+    transform: skewX(-3deg);
+    z-index: 1;
+  }
+  .hero-tag {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-tag::before {
+    content: '';
+    width: 2rem; height: 1px;
+    background: var(--terracotta);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    color: var(--dusk);
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+  .hero-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--stone);
+    line-height: 1.7;
+    max-width: 400px;
+    margin-bottom: 2.5rem;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    background: var(--terracotta);
+    color: white;
+    text-decoration: none;
+    padding: 0.9rem 2rem;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background 0.25s, transform 0.2s;
+    align-self: flex-start;
+  }
+  .btn-primary:hover { background: var(--sienna); transform: translateY(-2px); }
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(4px); }
+
+  .hero-image {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: sepia(15%) saturate(90%);
+    transition: transform 8s ease;
+  }
+  .hero-image:hover img { transform: scale(1.04); }
+  .hero-image-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(45,36,24,0.15) 0%, transparent 60%);
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 2rem; left: 2rem;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(8px);
+    padding: 1rem 1.25rem;
+    border-left: 3px solid var(--gold);
+  }
+  .hero-badge .dest { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 1rem; }
+  .hero-badge .sub { font-size: 0.75rem; color: var(--stone); letter-spacing: 0.05em; margin-top: 0.2rem; }
+
+  /* ── SECTION HEADERS ── */
+  .section-header {
+    text-align: center;
+    padding: 5rem 5% 3rem;
+  }
+  .section-header .eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--dusk);
+  }
+  .section-header h2 em { font-style: italic; color: var(--terracotta); }
+
+  /* ── FEATURED STRIP ── */
+  .destinations-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--fog);
+    border-top: 1px solid var(--fog);
+    border-bottom: 1px solid var(--fog);
+  }
+  .dest-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3/4;
+    cursor: pointer;
+  }
+  .dest-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: sepia(10%) saturate(85%);
+    transition: transform 0.6s ease, filter 0.4s;
+  }
+  .dest-card:hover img { transform: scale(1.07); filter: sepia(0%) saturate(100%); }
+  .dest-card-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(45,36,24,0.75) 0%, transparent 50%);
+    transition: opacity 0.3s;
+  }
+  .dest-card-info {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 1.5rem 1.25rem;
+    color: white;
+  }
+  .dest-card-info .region {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 0.4rem;
+  }
+  .dest-card-info .name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.2;
+  }
+  .dest-card-info .count {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.55);
+    margin-top: 0.3rem;
+  }
+
+  /* ── BLOG GRID ── */
+  .blog-section { padding: 0 5% 6rem; }
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+  }
+  .blog-feature { cursor: pointer; }
+  .blog-feature-img {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16/9;
+    margin-bottom: 1.5rem;
+  }
+  .blog-feature-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: sepia(8%);
+    transition: transform 0.5s ease;
+  }
+  .blog-feature:hover .blog-feature-img img { transform: scale(1.04); }
+  .blog-feature-img .cat-tag {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--terracotta);
+    color: white;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.35rem 0.75rem;
+  }
+  .blog-feature h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--dusk);
+    margin-bottom: 0.75rem;
+    transition: color 0.2s;
+  }
+  .blog-feature:hover h3 { color: var(--terracotta); }
+  .blog-feature p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    color: var(--stone);
+    line-height: 1.65;
+    margin-bottom: 1rem;
+  }
+  .blog-meta {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.75rem;
+    color: var(--stone);
+    letter-spacing: 0.04em;
+  }
+  .blog-meta .author { color: var(--terracotta); font-weight: 500; }
+  .blog-meta .dot { color: var(--fog); }
+
+  /* Sidebar posts */
+  .blog-sidebar { display: flex; flex-direction: column; gap: 1.5rem; }
+  .sidebar-post {
+    display: grid; grid-template-columns: 100px 1fr;
+    gap: 1rem; cursor: pointer;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--fog);
+  }
+  .sidebar-post:last-child { border-bottom: none; }
+  .sidebar-post-img {
+    overflow: hidden;
+    aspect-ratio: 1;
+  }
+  .sidebar-post-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: sepia(8%);
+    transition: transform 0.4s;
+  }
+  .sidebar-post:hover .sidebar-post-img img { transform: scale(1.08); }
+  .sidebar-post-text .cat {
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.35rem;
+  }
+  .sidebar-post-text h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--dusk);
+    margin-bottom: 0.5rem;
+    transition: color 0.2s;
+  }
+  .sidebar-post:hover h4 { color: var(--terracotta); }
+  .sidebar-post-text .date { font-size: 0.72rem; color: var(--stone); }
+
+  /* ── QUOTE BAND ── */
+  .quote-band {
+    background: var(--dusk);
+    padding: 5rem 10%;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .quote-band::before {
+    content: '"';
+    position: absolute;
+    font-family: 'Playfair Display', serif;
+    font-size: 30rem;
+    color: rgba(255,255,255,0.03);
+    top: -8rem; left: 2rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .quote-band blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-style: italic;
+    color: var(--sand);
+    line-height: 1.5;
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+  }
+  .quote-band cite {
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ── TIPS SECTION ── */
+  .tips-section { padding: 0 5% 6rem; }
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+  .tip-card {
+    background: var(--sand);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .tip-card:hover { transform: translateY(-6px); }
+  .tip-card .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 900;
+    color: var(--fog);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .tip-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--dusk);
+    margin-bottom: 0.75rem;
+  }
+  .tip-card p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: var(--stone);
+    line-height: 1.7;
+  }
+  .tip-card .tip-icon {
+    position: absolute;
+    top: 2rem; right: 2rem;
+    width: 2.5rem; height: 2.5rem;
+    background: var(--terracotta);
+    color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+
+  /* ── NEWSLETTER ── */
+  .newsletter {
+    margin: 0 5% 6rem;
+    background: var(--moss);
+    padding: 4rem 5%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 3rem;
+  }
+  .newsletter h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 700;
+    color: var(--cream);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .newsletter h2 em { color: var(--gold); font-style: italic; }
+  .newsletter p {
+    font-family: 'Cormorant Garamond', serif;
+    color: rgba(250,246,240,0.65);
+    font-size: 1.1rem;
+    line-height: 1.6;
+  }
+  .newsletter-form { display: flex; gap: 0; }
+  .newsletter-form input {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-right: none;
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+  }
+  .newsletter-form input::placeholder { color: rgba(255,255,255,0.4); }
+  .newsletter-form button {
+    background: var(--gold);
+    color: var(--dusk);
+    border: none;
+    padding: 1rem 1.75rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .newsletter-form button:hover { background: #e0a840; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dusk);
+    color: rgba(245,237,224,0.5);
+    padding: 4rem 5% 2rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+  }
+  .footer-brand .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: var(--sand);
+    margin-bottom: 1rem;
+  }
+  .footer-brand .logo span { color: var(--terracotta); }
+  .footer-brand p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    line-height: 1.65;
+    max-width: 260px;
+  }
+  .footer-col h5 {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--sand);
+    margin-bottom: 1.25rem;
+  }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+  .footer-col a {
+    color: rgba(245,237,224,0.45);
+    text-decoration: none;
+    font-size: 0.88rem;
+    transition: color 0.2s;
+  }
+  .footer-col a:hover { color: var(--terracotta); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 0.78rem;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-image { min-height: 50vw; }
+    .hero-text::after { display: none; }
+    .destinations-strip { grid-template-columns: repeat(2, 1fr); }
+    .blog-grid { grid-template-columns: 1fr; }
+    .tips-grid { grid-template-columns: 1fr; }
+    .newsletter { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    nav .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Wander<span>lust</span></a>
+  <ul class="nav-links">
+    <li><a href="#destinations">Destinations</a></li>
+    <li><a href="#stories">Stories</a></li>
+    <li><a href="#tips">Travel Tips</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#newsletter" class="btn-primary" style="padding:0.55rem 1.25rem;font-size:0.75rem;">Subscribe</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text fade-in visible">
+    <div class="hero-tag">Featured Story</div>
+    <h1>The world<br>is yours to<br><em>explore</em></h1>
+    <p class="hero-desc">Stories, guides, and hidden gems for the curious traveler. From misty mountain passes to sun-soaked coastlines.</p>
+    <a href="#stories" class="btn-primary">
+      Read Stories
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="hero-image">
+    <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=1200&q=80" alt="Scenic travel view">
+    <div class="hero-image-overlay"></div>
+    <div class="hero-badge">
+      <div class="dest">Santorini, Greece</div>
+      <div class="sub">Editor's pick · Summer 2026</div>
+    </div>
+  </div>
+</section>
+
+<!-- DESTINATIONS -->
+<section id="destinations">
+  <div class="section-header fade-in">
+    <div class="eyebrow">Explore by Place</div>
+    <h2>Popular <em>Destinations</em></h2>
+  </div>
+  <div class="destinations-strip">
+    <div class="dest-card fade-in">
+      <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&q=80" alt="Alps">
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-info">
+        <div class="region">Europe</div>
+        <div class="name">The Swiss Alps</div>
+        <div class="count">12 stories</div>
+      </div>
+    </div>
+    <div class="dest-card fade-in">
+      <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=600&q=80" alt="Bali">
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-info">
+        <div class="region">Southeast Asia</div>
+        <div class="name">Bali, Indonesia</div>
+        <div class="count">18 stories</div>
+      </div>
+    </div>
+    <div class="dest-card fade-in">
+      <img src="https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?w=600&q=80" alt="Venice">
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-info">
+        <div class="region">Europe</div>
+        <div class="name">Venice, Italy</div>
+        <div class="count">9 stories</div>
+      </div>
+    </div>
+    <div class="dest-card fade-in">
+      <img src="https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=600&q=80" alt="Morocco">
+      <div class="dest-card-overlay"></div>
+      <div class="dest-card-info">
+        <div class="region">Africa</div>
+        <div class="name">Marrakech, Morocco</div>
+        <div class="count">14 stories</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG POSTS -->
+<section id="stories">
+  <div class="section-header fade-in">
+    <div class="eyebrow">Latest from the Road</div>
+    <h2>Travel <em>Stories</em></h2>
+  </div>
+  <div class="blog-section">
+    <div class="blog-grid">
+      <article class="blog-feature fade-in">
+        <div class="blog-feature-img">
+          <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=900&q=80" alt="Northern Lights">
+          <span class="cat-tag">Adventure</span>
+        </div>
+        <h3>Chasing the Aurora: A Week in Northern Norway</h3>
+        <p>We drove a rented camper van through Tromsø in February, surviving on instant noodles and the desperate hope of seeing the sky ignite. What we found was more than just the northern lights — it was silence so complete it felt holy.</p>
+        <div class="blog-meta">
+          <span class="author">Elena Vasquez</span>
+          <span class="dot">·</span>
+          <span>May 18, 2026</span>
+          <span class="dot">·</span>
+          <span>8 min read</span>
+        </div>
+      </article>
+      <aside class="blog-sidebar">
+        <article class="sidebar-post fade-in">
+          <div class="sidebar-post-img">
+            <img src="https://images.unsplash.com/photo-1518548419970-58e3b4079ab2?w=300&q=80" alt="Kyoto">
+          </div>
+          <div class="sidebar-post-text">
+            <div class="cat">Culture</div>
+            <h4>Slow Travel in Kyoto: Gardens, Temples & Green Tea</h4>
+            <div class="date">May 10, 2026</div>
+          </div>
+        </article>
+        <article class="sidebar-post fade-in">
+          <div class="sidebar-post-img">
+            <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=300&q=80" alt="Road trip">
+          </div>
+          <div class="sidebar-post-text">
+            <div class="cat">Road Trip</div>
+            <h4>Pacific Coast Highway: The Ultimate California Drive</h4>
+            <div class="date">May 3, 2026</div>
+          </div>
+        </article>
+        <article class="sidebar-post fade-in">
+          <div class="sidebar-post-img">
+            <img src="https://images.unsplash.com/photo-1504214208698-ea1916a2195a?w=300&q=80" alt="Beach">
+          </div>
+          <div class="sidebar-post-text">
+            <div class="cat">Island Life</div>
+            <h4>Hidden Beaches of the Maldives Nobody Talks About</h4>
+            <div class="date">Apr 28, 2026</div>
+          </div>
+        </article>
+        <article class="sidebar-post fade-in">
+          <div class="sidebar-post-img">
+            <img src="https://images.unsplash.com/photo-1543832923-44667a44c804?w=300&q=80" alt="New York">
+          </div>
+          <div class="sidebar-post-text">
+            <div class="cat">City Guide</div>
+            <h4>48 Hours in New York: A First-Timer's Guide</h4>
+            <div class="date">Apr 20, 2026</div>
+          </div>
+        </article>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band fade-in">
+  <blockquote>"Travel is the only thing you buy that makes you richer — not in money, but in stories you couldn't have invented alone."</blockquote>
+  <cite>— The Wanderlust Editors</cite>
+</div>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="section-header fade-in">
+    <div class="eyebrow">Practical Wisdom</div>
+    <h2>Essential <em>Travel Tips</em></h2>
+  </div>
+  <div class="tips-section">
+    <div class="tips-grid">
+      <div class="tip-card fade-in">
+        <div class="number">01</div>
+        <div class="tip-icon">✈</div>
+        <h3>Book Flights Early (But Not Too Early)</h3>
+        <p>For international flights, the sweet spot is typically 3–6 months out. Too early and prices are still high; too late and availability shrinks fast. Use fare alerts to catch drops.</p>
+      </div>
+      <div class="tip-card fade-in">
+        <div class="number">02</div>
+        <div class="tip-icon">🗺</div>
+        <h3>Plan Less, Discover More</h3>
+        <p>Leave at least 20% of your itinerary unscheduled. The best travel memories often come from a cafe you stumbled into or a path you took on a whim.</p>
+      </div>
+      <div class="tip-card fade-in">
+        <div class="number">03</div>
+        <div class="tip-icon">💳</div>
+        <h3>Always Carry a Backup Card</h3>
+        <p>Keep a second card in a separate location from your wallet. Notify your bank before departure, and always have some local cash for places that don't take plastic.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div id="newsletter" class="newsletter fade-in">
+  <div>
+    <h2>New stories,<br><em>every week</em></h2>
+    <p>Join 40,000 readers who get our best travel stories, destination guides, and insider tips delivered to their inbox.</p>
+  </div>
+  <div>
+    <div class="newsletter-form">
+      <input type="email" placeholder="your@email.com">
+      <button>Subscribe</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer id="about">
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="logo">Wander<span>lust</span></div>
+      <p>Stories from every corner of the world, written by travelers for travelers. We believe in slow travel, honest writing, and the magic of getting wonderfully lost.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Explore</h5>
+      <ul>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Travel Guides</a></li>
+        <li><a href="#">Adventure</a></li>
+        <li><a href="#">Culture</a></li>
+        <li><a href="#">Food & Drink</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Company</h5>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Write for Us</a></li>
+        <li><a href="#">Advertise</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Follow</h5>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Twitter / X</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">YouTube</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Wanderlust. All rights reserved.</span>
+    <span>Made with love & miles</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-triggered fade-in
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-in:not(.visible)').forEach(el => observer.observe(el));
+
+  // Newsletter button feedback
+  document.querySelector('.newsletter-form button').addEventListener('click', function() {
+    const input = this.previousElementSibling;
+    if (input.value.includes('@')) {
+      this.textContent = '✓ Subscribed!';
+      this.style.background = '#4a5c3a';
+      input.value = '';
+      setTimeout(() => { this.textContent = 'Subscribe'; this.style.background = ''; }, 3000);
+    } else {
+      input.style.borderColor = '#c4613a';
+      setTimeout(() => input.style.borderColor = '', 1500);
+    }
+  });
+</script>
+</body>
+</html>
